@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<data >
+		<record id="seq_mission_lead" model="ir.sequence">
+            <field name="name">Mission sequence</field>
+            <field name="code">mission.lead</field>
+            <field name="prefix">MS</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+	</data>
+    <data >
+		<record id="seq_mission_chantier" model="ir.sequence">
+            <field name="name">Chantier sequence</field>
+            <field name="code">mission.chantier</field>
+            <field name="prefix">Ch</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+	</data>
+</odoo>

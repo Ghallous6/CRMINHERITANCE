@@ -1,0 +1,602 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<!-- QWeb Reports -->
+	<!-- Format du page -->
+	<record id="paperformat_generalA4" model="report.paperformat">
+		<field name="name">European A4</field>
+		<field name="default" eval="True"/>
+		<field name="format">A4</field>
+		<field name="page_height">0</field>
+		<field name="page_width">0</field>
+		<field name="orientation">Portrait</field>
+		<field name="margin_top">10</field>
+		<field name="margin_bottom">20</field>
+		<field name="margin_left">10</field>
+		<field name="margin_right">10</field>
+		<field name="header_line" eval="False"/>
+		<field name="header_spacing">43</field>
+		<field name="dpi">90</field>
+	</record>
+	<!-- <report
+            id="action_report_print_fiche_client"
+            model="sale.order"
+            report_type="qweb-pdf"
+            string="Fiche client"
+            name="renko_sale_disable_price.fiche_client"
+            file="fiche_client"
+            paperformat="renko_sale_disable_price.paperformat_generalA4"
+            print_report_name="(object.state in ('sale', 'done') and 'fiche_client - %s' % (object.name)) or 'fiche_client - %s' % (object.name)"
+    /> -->
+	 <report
+            id="action_report_mission_details"
+            model="crm.lead"
+            report_type="qweb-pdf"
+            string="Rapport de la Mission"
+            name="crm_inheritance.report_mission_details"
+            file="crm_inheritance.report_mission_details"
+            paperformat="crm_inheritance.paperformat_generalA4"
+            print_report_name="'Rapport de la Mission - %s' % (object.name)"
+    />
+	<template id="report_mission_details">
+		<t t-call="web.basic_layout">
+			<style>
+
+
+body {
+	font-size: 12px;
+	font-family: Tahoma, Geneva, sans-serif;
+}
+.tdtxt-pd {
+	padding-top: 8px;
+}
+.pagi-header, .pagi-header-space {
+	height: 100px;
+	padding: 20px;
+}
+.pagi-footer, .pagi-footer-space {
+	height: 50px;
+}
+.pagi-footer {
+	position: fixed;
+	text-align: center;
+	bottom: 5px;
+	width: 100%;
+}
+.pagi-header {
+	position: fixed;
+	top: 0mm;
+	width: 100%;
+}
+.bg-gris {
+	background-color: #f2f2f2;
+}
+.tdpadding {
+	padding-bottom: 10px;
+}
+.page {
+	page-break-after: always;
+	border: none;
+}
+ @page {
+ margin: 10mm
+}
+ @media print
+body {
+	margin: 0;
+}
+thead {
+	display: table-header-group;
+}
+tfoot {
+	display: table-footer-group;
+}
+.bg-gris {
+	background-color: #f2f2f2;
+	-webkit-print-color-adjust: exact;
+	color-adjust: exact;
+}
+table,thead,tbody,th,tr,td {
+	border: none;
+}
+</style>
+			<!--  PAGE 1-->
+			<!-- HEADER-->
+			<!-- <div class="pagi-header" >
+				<table width="100%" border="0" >
+					<tr>
+						<td width="49%" align="left">
+							<img src="/renko_sale_disable_price/static/src/img/logo.PNG" width="" height="38" />
+						</td>
+						<td width="51%" align="right">
+							<img src="/renko_sale_disable_price/static/src/img/certificat.PNG" width="" height="38"  style="padding-right:20px" />
+						</td>
+					</tr>
+				</table>
+			</div>
+			<div class="pagi-header-space" ></div> -->
+			<!-- END HEADER-->
+			<!-- <table width="100%" border="0"  > -->
+				<t t-foreach="docs" t-as="doc">
+					<!-- <tr> -->
+						<!-- <td valign="top"> -->
+							<div class="page" >
+								<div class="pagi-header" >
+									<table width="100%" border="0" >
+										<tr>
+											<td width="49%" align="left">
+												<img src="/crm_inheritance/static/src/img/logo.PNG" width="" height="38" />
+											</td>
+											<td width="51%" align="right">
+												<img src="/crm_inheritance/static/src/img/certificat.PNG" width="" height="38"  style="padding-right:20px" />
+											</td>
+										</tr>
+									</table>
+								</div>
+								<div class="pagi-header-space" ></div>
+								<table width="100%" border="0">
+									<tr>
+										<td height="41" colspan="3" valign="top" >
+											<table width="100%" border="0">
+												<tr>
+													<td width="30%" valign="top" >
+														<strong> Réf. Renkö
+															<br/>
+                      										Mission reçue le
+															<br />
+                      										Source
+															<br />
+                      										Urgence
+															<br />
+																	Chargé(e) d'affaires
+															<br />
+																	Métreur
+															<br />
+																	Gestionnaire du dossier
+														</strong>
+													</td>
+													<td width="70%" valign="top" > : <span t-field="doc.ref_mission" class="txt-pd"/>
+														<br/>
+                      : <span t-field="doc.date_of_mission" t-field-options="{&quot;format&quot;: &quot;d MMMM y&quot;}"/>
+														<br/>
+                      :<t t-if="doc.source == 'platforme'">
+
+								<label >
+									<input type="checkbox" id="source" checked="checked" style="vertical-align:middle;margin-top:-2px" />
+									<span style="padding-left:0px;">Platforme</span>
+								</label>
+
+							</t>
+							<t t-if="doc.source != 'platforme'">
+								<label >
+									<input type="checkbox" id="source" style="vertical-align:middle;margin-top:-2px" />
+									<span style="padding-left:0px;">Platforme</span>
+								</label>
+
+							</t>        
+							 <t t-if="doc.source == 'compagnie'">
+
+								<label >
+									<input type="checkbox" id="compagnie" checked="checked" style="vertical-align:middle;margin-top:-2px" />
+									<span style="padding-left:0px;">Compagnie</span>
+								</label>
+
+							</t>
+							<t t-if="doc.source != 'compagnie'">
+								<label >
+									<input type="checkbox" id="compagnie" style="vertical-align:middle;margin-top:-2px" />
+									<span style="padding-left:0px;">Compagnie</span>
+								</label>
+
+							</t>        
+							<t t-if="doc.source == 'expert'">
+
+								<label >
+									<input type="checkbox" id="expert" checked="checked" style="vertical-align:middle;margin-top:-2px" />
+									<span style="padding-left:0px;">Expert</span>
+								</label>
+
+							</t>
+							<t t-if="doc.source != 'expert'">
+								<label >
+									<input type="checkbox" id="expert" style="vertical-align:middle;margin-top:-2px" />
+									<span style="padding-left:0px;">Expert</span>
+								</label>
+
+							</t>        
+							<t t-if="doc.source == 'direct'">
+
+								<label >
+									<input type="checkbox" id="direct" checked="checked" style="vertical-align:middle;margin-top:-2px" />
+									<span style="padding-left:0px;">Direct</span>
+								</label>
+
+							</t>
+							<t t-if="doc.source != 'direct'">
+								<label >
+									<input type="checkbox" id="direct" style="vertical-align:middle;margin-top:-2px" />
+									<span style="padding-left:0px;">Direct</span>
+								</label>
+
+							</t>
+														<br/>
+							:<t t-if="doc.urgence == 'oui'">
+
+								<label >
+									<input type="checkbox" id="oui" checked="checked" style="vertical-align:middle;margin-top:-2px" />
+									<span style="padding-left:0px;">Oui</span>
+								</label>
+
+							</t>
+							<t t-if="doc.urgence != 'oui'">
+								<label >
+									<input type="checkbox" id="oui" style="vertical-align:middle;margin-top:-2px" />
+									<span style="padding-left:0px;">Oui</span>
+								</label>
+
+							</t>
+							<t t-if="doc.urgence == 'non'">
+
+								<label style="margin-right:5px;margin-left:20px;">
+									<input type="checkbox" id="non" checked="checked" style="vertical-align:middle;margin-top:-2px"/>
+									<span style="padding-left:0px;">Non</span>
+								</label>
+
+							</t>
+							<t t-if="doc.urgence != 'non'">
+								<label style="margin-right:5px;margin-left:20px;">
+									<input type="checkbox" id="non" style="vertical-align:middle;margin-top:-2px"/>
+									<span style="padding-left:0px;">Non</span>
+								</label>
+
+							</t>
+														<br/>
+                      : <Span  class="txt-pd" t-field="doc.project_manager"/>
+							 <br/>
+							 : <Span  class="txt-pd" t-field="doc.quantity_surveyor"/>
+							 <br />
+							 : <Span  class="txt-pd" t-field="doc.file_manager"/>
+													</td>
+												</tr>
+											</table>
+										</td>
+									</tr>
+									<tr>
+										<td height="20" colspan="3" ></td>
+									</tr>
+									<tr>
+										<td height="" colspan="3" class="bg-gris">
+											<strong>PRESTATION</strong>
+										</td>
+									</tr>
+									<tr>
+										<td height="10" colspan="3" ></td>
+									</tr>
+									<tr>
+										<td colspan="3" valign="middle" class="tdpadding" >
+
+											<t t-if="doc.dde_type == 'dépollution'">
+
+												<label style="word-wrap:break-word;margin-right:5px;margin-left:20px;">
+													<input type="checkbox" id="radio_depol" checked="checked" style="vertical-align:middle;margin-top:-2px"/>
+													<span style="padding-left:0px;">Dépollution  </span>
+												</label>
+
+											</t>
+											<t t-if="doc.dde_type != 'dépollution'">
+												<label style="word-wrap:break-word;margin-right:5px;margin-left:20px;">
+													<input type="checkbox" id="radio_depol" style="vertical-align:middle;margin-top:-2px"/>
+													<span style="padding-left:0px;">Dépollution  </span>
+												</label>
+
+											</t>
+											<t t-if="doc.dde_type == 'dde'">
+
+												<label style="word-wrap:break-word;margin-right:5px">
+													<input type="checkbox" id="radio_assech" checked="checked" style="vertical-align:middle;margin-top:-2px"/>
+													<span style="padding-left:5px;">Assèchement  </span>
+												</label>
+
+											</t>
+											<t t-if="doc.dde_type != 'dde'">
+												<label style="word-wrap:break-word;margin-right:5px">
+													<input type="checkbox" id="radio_assech" style="vertical-align:middle;margin-top:-2px"/>
+													<span style="padding-left:5px;">Assèchement  </span>
+												</label>
+
+											</t>
+											<t t-if="doc.dde_type == 'désinfection'">
+
+												<label style="word-wrap:break-word;margin-right:5px">
+													<input type="checkbox" id="radio_desinf" checked="checked" style="vertical-align:middle;margin-top:-2px"/>
+													<span style="padding-left:5px;">Désinfection  </span>
+												</label>
+
+											</t>
+											<t t-if="doc.dde_type != 'désinfection'">
+												<label style="word-wrap:break-word;margin-right:5px">
+													<input type="checkbox" id="radio_desinf" style="vertical-align:middle;margin-top:-2px"/>
+													<span style="padding-left:5px;">Désinfection  </span>
+												</label>
+
+											</t>
+											<t t-if="doc.dde_type == 'réhabilitation'">
+
+												<label style="word-wrap:break-word;margin-right:5px">
+													<input type="checkbox" id="radio_reabil" checked="checked" style="vertical-align:middle;margin-top:-2px"/>
+													<span style="padding-left:5px;">Réhabilitation  </span>
+												</label>
+
+											</t>
+											<t t-if="doc.dde_type != 'réhabilitation'">
+												<label style="word-wrap:break-word;margin-right:5px">
+													<input type="checkbox" id="radio_reabil" style="vertical-align:middle;;margin-top:-2px"/>
+													<span style="padding-left:5px;">Réhabilitation  </span>
+												</label>
+
+											</t>
+											<t t-if="doc.dde_type == 'autre'">
+
+												<label style="word-wrap:break-word;margin-right:5px">
+													<input type="checkbox" id="radio_autre" checked="checked" style="vertical-align:middle;margin-top:-2px"/>
+													<span style="padding-left:5px;">Autre  </span>
+												</label>
+
+											</t>
+											<t t-if="doc.dde_type != 'autre'">
+												<label style="word-wrap:break-word;margin-right:5px">
+													<input type="checkbox" id="radio_autre" style="vertical-align:middle;margin-top:-2px"/>
+													<span style="padding-left:5px;">Autre  </span>
+												</label>
+
+											</t>
+
+										</td>
+									</tr>
+
+									<!-- <tr>
+										<td colspan="3" valign="middle"  >
+											<p class="bg-gris"><strong >CLIENT</strong></p>
+											<strong >Nom/Prénom/Raison sociale: </strong> <t t-esc="doc.partner_id.name"/><br />
+											<strong>Téléphone et e-mail: </strong> <t t-esc="doc.phone"/>  <t t-esc="doc.email_from"/><br />
+											<strong>Adresse de facturation: </strong> <t t-esc="doc.street"/>
+											<br />
+										</td>
+									</tr> -->
+									<tr>
+										<td height="" colspan="3" class="bg-gris">
+											<strong>CLIENT</strong>
+										</td>
+									</tr>
+									<tr>
+										<td colspan="3" valign="top"  style="padding:10px 0" >
+											<strong>Qualité :</strong>
+											<t t-if="doc.partner_id.company_type == 'person'">
+
+												<label style="word-wrap:break-word;">
+													<input type="checkbox" id="radio_person" checked="checked" style="vertical-align:middle;"/>
+													<span style="padding-left:5px;">Particulier</span>
+												</label>
+
+											</t>
+											<t t-if="doc.partner_id.company_type != 'person'">
+												<label style="word-wrap:break-word;">
+													<input type="checkbox" id="radio_person" style="vertical-align:middle;"/>
+													<span style="padding-left:5px;">Particulier</span>
+												</label>
+
+											</t>
+
+											<t t-if="doc.partner_id.company_type == 'company'">
+												<label style="word-wrap:break-word;">
+													<input type="checkbox" id="radio_company" checked="checked" style="vertical-align:middle;"/>
+													<span style="padding-left:5px;">Pro</span>
+												</label>
+											</t>
+											<t t-if="doc.partner_id.company_type != 'company'">
+												<label style="word-wrap:break-word;">
+													<input type="checkbox" id="radio_company" style="vertical-align:middle;"/>
+													<span style="padding-left:5px;">Pro</span>
+												</label>
+											</t>
+											<br />
+											<strong>Nom/Prénom/Raison sociale :</strong> <t t-if="doc.partner_id.company_type == 'person'">
+																<t t-if="doc.partner_id.title">
+																	<Span style="padding-left:2px" t-field="doc.partner_id.title"/>
+																</t>
+																<!-- <t t-if="doc.partner_id.nom and doc.partner_id.prenom">
+																	<Span style="padding-left:2px" t-field="doc.partner_id.nom"/>
+																	<Span style="padding-left:2px" t-field="doc.partner_id.prenom"/>
+																</t> -->
+																<t t-else="">
+																	<Span style="padding-left:2px" t-field="doc.partner_id.name"/>
+																</t>
+															</t>
+															<t t-else="">
+																<Span style="padding-left:2px" t-field="doc.partner_id.name"/>
+															</t>
+											<strong>
+												<br />
+                Téléphone et email 	:
+											</strong>
+												<span style="padding-left:2px" t-field="doc.mobile"/>
+											   <span style="padding-left:2px" t-field="doc.phone"/>
+											   <span style="padding-left:2px" t-field="doc.email_from"/>
+											<strong>
+												<br />
+                Adresse de facturation	:
+											</strong> <span style="padding-left:4px" t-field="doc.street" />
+											 <span style="padding-left:4px" t-field="doc.street2" />
+											  <span  t-field="doc.zip" />
+											<span style="padding-left:4px" t-field="doc.city" />
+										</td>
+									</tr>
+
+									<tr >
+										<td colspan="3" class="bg-gris">
+											<strong>CHANTIER</strong>
+										</td>
+									</tr>
+									<tr>
+										<td height="10" colspan="3" ></td>
+									</tr>
+									<tr>
+										<td height="" colspan="3" valign="middle"><b>Adresse chantier :  </b> <br/>
+											Étage : <t t-esc="doc.floor"/>        / Code d'accès : <t t-esc="doc.access_codes"/>       
+											/ Batiment : <t t-esc="doc.building_info"/>         / Commentaires  : <t t-esc="doc.comment"/>
+										</td>
+									</tr>
+									<tr>
+										<td height="10" colspan="3" ></td>
+									</tr>
+									<tr>
+										<td height="" colspan="3" valign="middle"> <b>Contact sur place : </b> <br/>
+											Nom :  <t t-esc="doc.chantier_contact_name"/> <br/><br/>
+											Qualité :  <t t-esc="doc.contact_function"/>                          
+											Téléphone : <t t-esc="doc.contact_phone"/>
+
+										</td>
+									</tr>
+									<tr>
+										<td height="10" colspan="3" valign="top"></td>
+									</tr>
+									<tr>
+										<td colspan="3" valign="middle" class="bg-gris">
+											<strong> INFO ASSURANCES / EXPERT</strong>
+										</td>
+									</tr>
+									<tr>
+										<td height="10" colspan="3" valign="top"></td>
+									</tr>
+									<tr>
+										<td width=""  height="" valign="top">
+
+												<strong>COMPAGNIE /  PLATEFORME</strong>
+
+										</td>
+										<td width="" valign="top">
+
+												<strong>EXPERT </strong>
+
+										</td>
+										<td width="" valign="top">
+
+												<strong>EXPERT D'ASSURÉ </strong>
+
+										</td>
+									</tr>
+									<tr>
+										<td height="10" colspan="3" valign="top"></td>
+									</tr>
+									<tr>
+										<td>
+											<strong>Compagnie</strong> : <t t-esc="doc.compagnie_name"/>
+											<br/>
+											<strong>Réf Compagnie</strong> : <t t-esc="doc.compagnie_ref"/>
+											<br/>
+											<strong>Plateforme</strong> : <t t-esc="doc.platforme_name"/>
+											<br/>
+											<strong>Réf Plateforme</strong> : <t t-esc="doc.platforme_ref"/>
+											<br/>
+											<strong>Police</strong> :  <t t-esc="doc.assurance_police"/>
+											<br/>
+											<strong>Date sinistre</strong> : <t t-esc="doc.sinistre_date"/>
+											<br/>
+											<strong>Nature du sinistre</strong> : <t t-esc="doc.sinistre_nature"/>
+											<br/>
+											<strong>Réf. Sinistre</strong> : <t t-esc="doc.sinistre_ref"/>
+											<br/>
+											<strong>Tél</strong> : <t t-esc="doc.expert_tel"/>
+											<br/>
+											<strong>Mail</strong> : <t t-esc="doc.expert_mail"/>
+											<br/>
+											<strong>Franchise</strong> : <t t-esc="doc.franchise"/>               
+											<strong>Montant</strong> : <t t-esc="doc.franchise_montant"/>
+											<br/>
+											<strong>Tva</strong> : <t t-esc="doc.tva"/>
+										</td>
+										<td valign="top">
+											<strong>Cabinet Expert</strong> : <t t-esc="doc.cabinet_name"/>
+											<br/>
+											<strong>Expert Cie</strong> : <t t-esc="doc.expert_name"/>
+											<br/>
+											<strong>Réf. Expert</strong> : <t t-esc="doc.expert_ref"/>
+											<br/>
+											<strong>Tél</strong> : <t t-esc="doc.expert_tel"/>
+											<br/>
+											<strong>Mail</strong> : <t t-esc="doc.expert_mail"/>
+										</td>
+										<td valign="top">
+											<strong>Cabinet Expert</strong> : <t t-esc="doc.cabinet_name_assure"/>
+											<br/>
+											<strong>Expert d'assuré</strong> : <t t-esc="doc.expert_name_assure"/>
+											<br/>
+											<strong>Réf. Expert</strong> : <t t-esc="doc.expert_ref_assure"/>
+											<br/>
+											<strong>Tél</strong> : <t t-esc="doc.expert_tel_assure"/>
+											<br/>
+											<strong>Mail</strong> : <t t-esc="doc.expert_mail_assure"/>
+										</td>
+									</tr>
+
+									<tr>
+										<td height="10" colspan="3" ></td>
+									</tr>
+									<tr>
+										<td colspan="3" class="bg-gris">
+											<strong>PRODUCTION</strong>
+										</td>
+									</tr>
+									<tr>
+										<td colspan="3" class="tdpadding">
+											<p> ❑ Intervenant interne :
+												<br />
+                  ❑ Intervenant externe :
+
+												<br />
+                  Date de démarrage :
+												<br />
+                  Date de réception :
+
+				  <br /><br />
+                  ❑ Franchise à récupérer : <t t-esc="doc.franchise_montant"/> €                    ❑ TVA à récupérer:
+						<t t-esc="doc.taux_tva"/> %
+											</p>
+										</td>
+									</tr>
+
+									<tr>
+										<td colspan="3" class="bg-gris">
+											<strong>DOCUMENTS À FAIRE SIGNER</strong>
+										</td>
+									</tr>
+									<tr>
+										<td height="10" colspan="3" ></td>
+									</tr>
+									<tr>
+										<td colspan="3" >
+											<p>❑ Ordre de mission         ❑ Délégation de paiement         ❑ PV de réception       ❑ Fiche de satisfaction client
+												<br />
+                  ❑ Reçu de franchise       ❑ Reçu TVA     ❑ Constat de bonne fin de travaux - MAIF
+												<br />
+                  ❑ BIU/Urgent et Suivi de travaux -IMH     ❑ Cerfa            ❑ BIU/Urgent - IMH   
+												<br />
+                  ❑ Autres 
+											</p>
+										</td>
+									</tr>
+
+									<tr >
+										<td  colspan="3" class="bg-gris">
+											<strong>COMMENTAIRES</strong>
+										</td>
+									</tr>
+								</table>
+							</div>
+						<!-- </td> -->
+					<!-- </tr> -->
+				</t>
+			<!-- </table> -->
+			<!-- END PAGE 1-->
+		</t>
+	</template>
+</odoo>
